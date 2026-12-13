@@ -3,151 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0a0e15" />
+  <meta name="description" content="Privacy policy for this browser extension." />
   <title>Privacy Policy</title>
 
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0e15;
+      --panel: #111827;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #edf3fb;
+      --text-soft: #b9c6d8;
+      --muted: #8d9bb0;
+      --accent: #f6c453;
+      --accent-strong: #ffd47a;
+      --accent-soft: rgba(246, 196, 83, 0.1);
+      --radius: 22px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 50% -180px, rgba(246, 196, 83, 0.13), transparent 68%),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
       line-height: 1.7;
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 0 20px;
-      color: #222;
-      background: #fafafa;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(246, 196, 83, 0.3);
+      color: #fff;
+    }
+
+    .page {
+      width: min(880px, calc(100% - 40px));
+      margin-inline: auto;
+      padding: clamp(36px, 7vw, 72px) 0 40px;
+    }
+
+    /* ---------- Header ---------- */
+
+    .hero {
+      padding-inline: clamp(0px, 1vw, 8px);
+      margin-bottom: clamp(22px, 4vw, 34px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px;
+      border: 1px solid rgba(246, 196, 83, 0.24);
+      border-radius: 999px;
+      background: rgba(246, 196, 83, 0.08);
+      color: #f4d58e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(246, 196, 83, 0.13);
+      flex: none;
     }
 
     h1 {
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 10px;
+      margin: 18px 0 0;
+      color: #f8fbff;
+      font-size: clamp(2.05rem, 6vw, 3.1rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      text-wrap: balance;
     }
 
-    section {
-      margin-bottom: 28px;
+    .updated {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
     }
 
-    ul {
+    .lede {
+      max-width: 68ch;
+      margin: 18px 0 0;
+      color: var(--text-soft);
+      font-size: clamp(1rem, 1.7vw, 1.08rem);
+      text-wrap: pretty;
+    }
+
+    /* ---------- Document panel ---------- */
+
+    .document {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(22px, 4.5vw, 44px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 34%),
+        var(--panel);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.045) inset,
+        0 28px 80px rgba(0, 0, 0, 0.32);
+    }
+
+    .document::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 196, 83, 0.62), transparent);
+      pointer-events: none;
+    }
+
+    .document section {
+      padding: clamp(20px, 3.2vw, 26px) 0;
+    }
+
+    .document section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .document section:first-of-type {
+      padding-top: 0;
+    }
+
+    .document section:last-of-type {
+      padding-bottom: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: clamp(1rem, 2vw, 1.08rem);
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    h2::before {
+      content: "";
+      width: 3px;
+      height: 1.05em;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+      box-shadow: 0 0 12px rgba(246, 196, 83, 0.34);
+      flex: none;
+    }
+
+    section p {
+      margin: 0;
+      color: var(--text-soft);
+      text-wrap: pretty;
+    }
+
+    section p + p {
+      margin-top: 0.85em;
+    }
+
+    section ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    section li {
+      position: relative;
       padding-left: 20px;
+      color: var(--text-soft);
+      line-height: 1.6;
     }
 
-    .muted {
-      color: #666;
-      font-size: 14px;
+    section li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0.72em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.82;
     }
+
+    /* ---------- Links and contact ---------- */
+
+    a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(246, 196, 83, 0.28);
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    a:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .email {
+      display: inline-block;
+      margin-top: 4px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    /* ---------- Footer ---------- */
 
     footer {
-      margin-top: 60px;
-      font-size: 14px;
-      color: #666;
+      padding: 28px 8px 0;
+      color: var(--muted);
+      font-size: 0.8rem;
       text-align: center;
+    }
+
+    /* ---------- Mobile ---------- */
+
+    @media (max-width: 560px) {
+      .page {
+        width: calc(100% - 28px);
+        padding-top: 30px;
+        padding-bottom: 28px;
+      }
+
+      .document {
+        border-radius: 18px;
+      }
+
+      .badge {
+        font-size: 0.68rem;
+      }
+
+      h1 {
+        margin-top: 16px;
+      }
+
+      .document section {
+        padding-block: 19px;
+      }
+
+      footer {
+        padding-top: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a {
+        transition: none;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div class="page">
+    <header class="hero">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: January 2026</p>
+      <p class="lede">
+        This browser extension is designed to provide productivity and automation features while respecting your privacy.
+        We only collect and use the minimum data necessary for the extension to function properly.
+      </p>
+    </header>
 
-<h1>Privacy Policy</h1>
-<p class="muted">Last updated: January 2026</p>
+    <main class="document">
+      <section>
+        <h2>Information We May Collect</h2>
+        <ul>
+          <li>Authentication information required for secure sign-in (OAuth)</li>
+          <li>User preferences and settings stored locally</li>
+          <li>Data necessary to perform the extension’s requested tasks</li>
+        </ul>
+      </section>
 
-<section>
-  <p>
-    This browser extension is designed to provide productivity and automation features while respecting your privacy.
-    We only collect and use the minimum data necessary for the extension to function properly.
-  </p>
-</section>
+      <section>
+        <h2>How Information Is Used</h2>
+        <ul>
+          <li>Enable extension features and functionality</li>
+          <li>Save preferences and configuration</li>
+          <li>Authenticate users securely</li>
+          <li>Process user-requested actions</li>
+          <li>Provide notifications or status updates</li>
+        </ul>
+      </section>
 
-<section>
-  <h2>Information We May Collect</h2>
-  <ul>
-    <li>Authentication information required for secure sign-in (OAuth)</li>
-    <li>User preferences and settings stored locally</li>
-    <li>Data necessary to perform the extension’s requested tasks</li>
-  </ul>
-</section>
+      <section>
+        <h2>Permissions Usage</h2>
+        <p>
+          The extension may request browser permissions such as storage, tabs, scripting,
+          activeTab, context menus, downloads, notifications, identity, web requests,
+          host access, or similar permissions strictly to provide its features.
+          These permissions are only used when necessary for functionality.
+        </p>
+      </section>
 
-<section>
-  <h2>How Information Is Used</h2>
-  <ul>
-    <li>Enable extension features and functionality</li>
-    <li>Save preferences and configuration</li>
-    <li>Authenticate users securely</li>
-    <li>Process user-requested actions</li>
-    <li>Provide notifications or status updates</li>
-  </ul>
-</section>
+      <section>
+        <h2>Data Storage</h2>
+        <p>
+          Most information is stored locally on your device using browser storage.
+          We do not maintain unnecessary external databases.
+        </p>
+      </section>
 
-<section>
-  <h2>Permissions Usage</h2>
-  <p>
-    The extension may request browser permissions such as storage, tabs, scripting,
-    activeTab, context menus, downloads, notifications, identity, web requests,
-    host access, or similar permissions strictly to provide its features.
-    These permissions are only used when necessary for functionality.
-  </p>
-</section>
+      <section>
+        <h2>Data Sharing</h2>
+        <p>
+          We do not sell, rent, or trade your personal information.
+          Data is not shared with third parties except when required for authentication services,
+          essential functionality, or legal obligations.
+        </p>
+      </section>
 
-<section>
-  <h2>Data Storage</h2>
-  <p>
-    Most information is stored locally on your device using browser storage.
-    We do not maintain unnecessary external databases.
-  </p>
-</section>
+      <section>
+        <h2>Remote Code</h2>
+        <p>
+          This extension does not execute remote code. All executable code is packaged within the extension.
+        </p>
+      </section>
 
-<section>
-  <h2>Data Sharing</h2>
-  <p>
-    We do not sell, rent, or trade your personal information.
-    Data is not shared with third parties except when required for authentication services,
-    essential functionality, or legal obligations.
-  </p>
-</section>
+      <section>
+        <h2>Data Retention</h2>
+        <p>
+          You may remove all locally stored data at any time by clearing your browser storage or uninstalling the extension.
+        </p>
+      </section>
 
-<section>
-  <h2>Remote Code</h2>
-  <p>
-    This extension does not execute remote code. All executable code is packaged within the extension.
-  </p>
-</section>
+      <section>
+        <h2>Security</h2>
+        <p>
+          Reasonable technical and organizational safeguards are used to protect user information.
+        </p>
+      </section>
 
-<section>
-  <h2>Data Retention</h2>
-  <p>
-    You may remove all locally stored data at any time by clearing your browser storage or uninstalling the extension.
-  </p>
-</section>
+      <section>
+        <h2>Children's Privacy</h2>
+        <p>
+          This extension is not intended for children under 13 years of age.
+        </p>
+      </section>
 
-<section>
-  <h2>Security</h2>
-  <p>
-    Reasonable technical and organizational safeguards are used to protect user information.
-  </p>
-</section>
+      <section>
+        <h2>Changes to This Policy</h2>
+        <p>
+          This policy may be updated occasionally. Updates will be reflected on this page.
+        </p>
+      </section>
 
-<section>
-  <h2>Children's Privacy</h2>
-  <p>
-    This extension is not intended for children under 13 years of age.
-  </p>
-</section>
+      <section>
+        <h2>Contact</h2>
+        <p>
+          For questions or concerns, please contact:<br />
+          <a class="email" href="mailto:shamimurrahman19@gmail.com">shamimurrahman19@gmail.com</a>
+        </p>
+      </section>
+    </main>
 
-<section>
-  <h2>Changes to This Policy</h2>
-  <p>
-    This policy may be updated occasionally. Updates will be reflected on this page.
-  </p>
-</section>
-
-<section>
-  <h2>Contact</h2>
-  <p>
-    For questions or concerns, please contact:<br>
-    <strong>shamimurrahman19@gmail.com</strong>
-  </p>
-</section>
-
-<footer>
-  © 2026 Privacy Policy
-</footer>
-
+    <footer>
+      © 2026 Privacy Policy
+    </footer>
+  </div>
 </body>
 </html>
